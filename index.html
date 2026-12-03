@@ -218,7 +218,7 @@ use a hybrid pulsar–atomic approach.
   <!-- LINE CHART SECTION (after conclusion, before references) -->
   <h3 id="LineChart">Line chart</h3>
   <p class="ex1">
-    Example line chart using Google Charts to demonstrate pulsar timing stability over time.
+    Comparison of atomic, pulsar and combined timekeeping stability over selected time intervals. Data obtained from Liu et al. (2023), Table 4. Lower values indicate better stability.
   </p>
   <div id="linechart_div" style="width:700px; height:400px;"></div>
 
@@ -271,20 +271,20 @@ Society, 521(2), 2553–2559.
 
     function drawLineChart() {
       var data = google.visualization.arrayToDataTable([
-        ['Year', 'Time Stability'],
-        ['2019',  0.92],
-        ['2020',  0.95],
-        ['2021',  0.97],
-        ['2022',  0.98],
-        ['2023',  0.99]
+      ['Time interval (years)', 'Atomic clocks', 'Pulsars', 'Combined system'],
+[1.1, 7.2, 9.6, 8.1],
+[2.3, 14, 16, 5.3],
+[4.5, 8.7, 6.2, 3.5],
+[9.1, 7.9, 0.71, 0.96]
       ]);
 
-      var options = {
-        title: 'Example Line Chart: Pulsar Timing Stability Over Time',
-        curveType: 'function',
-        legend: { position: 'bottom' }
-      };
-
+     var options = {
+    title: 'Comparison of Timekeeping Stability',
+    hAxis: { title: 'Time interval (years)' },
+    vAxis: { title: 'Stability (σz) × 10⁻¹⁵' },
+    pointSize: 5,
+    legend: { position: 'bottom' }
+};
       var chart = new google.visualization.LineChart(
         document.getElementById('linechart_div')
       );
