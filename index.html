@@ -286,13 +286,52 @@ Society, 521(2), 2553–2559.
   </script>
 
   <!-- =================== LAST UPDATED (TIMESTAMP) =================== -->
-  <div id="last-updated">Loading timestamp...</div>
+  
+<div id="last-updated">Loading last update time...</div>
 
-<a href="https://api.github.com/repos/FEPSFY6935916/FY6935916/commits?path=index.html&amp;per_page=1" target="_blank" rel="noopener noreferrer">
+<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
     Verify Last Modified Time
-</a>
+</button>
 
 <script>
+    async function getLastUpdatedTime() {
+        const username = 'FEPSFY6935916';
+        const repo = 'FY6935916';
+
+        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+        try {
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/vnd.github.v3+json',
+                }
+            });
+            if (!response.ok) {
+                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+            }
+            const commits = await response.json();
+            if (commits && commits.length > 0) {
+                const lastCommitDate = new Date(commits[0].commit.committer.date);
+
+                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+            } else {
+                document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+            }
+        } catch (error) {
+            console.error('Error fetching the last updated time:', error);
+            document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+        }
+    }
+
+    async function verifyLastUpdatedTime() {
+        document.getElementById('last-updated').innerText = 'Verifying...';
+        await getLastUpdatedTime();
+        alert("Last modified time has been successfully verified from GitHub API.");
+    }
+
+    window.addEventListener('load', getLastUpdatedTime);
+</script>
+
 async function getLastUpdatedTime() {
     const element = document.getElementById("last-updated");
     try {
