@@ -97,7 +97,7 @@ uses both pulsars and atomic data together.</mark> Four academic sources support
   <!-- INTRODUCTION -->
   <h3 id="Introduction">Introduction</h3>
   <!-- IMPORTANT: give this an ID for the word-count script -->
-  <p class="ex1" id="Introduction_InText">
+ <div class="ex1" id="Introduction_InText">
     <pre>
 Timekeeping is essential in science, navigation, computing, and communication systems. Atomic
 clocks are currently the most accurate devices for measuring time, but they can still drift slightly over
@@ -111,14 +111,14 @@ time scales are created, how pulsars compare with atomic clocks, and how new res
 combine the strengths of both systems.
 </div>
     </pre>
-  </p>
+ </div>
 
   <hr>
 
   <!-- ANALYSIS AND DISCUSSION -->
   <h3 id="AnalysisDiscussion">Analysis and discussion</h3>
   <!-- IMPORTANT: give this an ID for the word-count script -->
-  <p class="ex1" id="Analysis_InText">
+<div id="Analysis_InText"><p class="ex1">
     <pre>
 Becker (2018) explains that pulsar timing works by predicting when a pulse should arrive and
 comparing this with the actual time measured at the telescope. Factors such as interstellar gas,
@@ -205,7 +205,7 @@ Recent studies propose combining both, suggesting that the most accurate future 
 use a hybrid pulsar–atomic approach.
     </pre>
   </p>
-
+</div>
   <hr>
 
   <!-- LINE CHART SECTION (after conclusion, before references) -->
@@ -349,16 +349,10 @@ Society, 521(2), 2553–2559.
       const AnalysisCount = displayWordCount("Analysis_InText");
       const totalWordCount = IntroductionCount + AnalysisCount;
       document.getElementById("totalWordCount").innerText =
-        Total word count (Introduction + Analysis): ${totalWordCount};
+        `Total word count: ${totalWordCount}`;
     }
 
-    // When the page finishes loading, run both:
-    // - getLastUpdatedTime()
-    // - displayTotalWordCount()
-    window.addEventListener('load', function () {
-      getLastUpdatedTime();
-      displayTotalWordCount();
-    });
+  window.addEventListener('load', displayTotalWordCount);
   </script>
 <p><strong>Academic Year:</strong> 2026/2027</p>
 <p><strong>Updated for resubmission:</strong> 27 November 2026</p>
